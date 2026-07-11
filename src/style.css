@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg: ##fffff3;
+  --paper: #fffdf9;
+  --primary: #2d2d2d;
+  --secondary: #6f6a64;
+  --border: #d9cfc3;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --accent: #b8a48d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #fffff3;
+  color: var(--primary);
+  line-height: 1.6;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Container */
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.hero h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 72px;
+  font-weight: 400;
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero svg {
+  color: #555;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  color: var(--secondary);
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+/* Upload cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 35px;
+}
+
+/* Card */
+
+.upload-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 12px 35px var(--shadow);
+  transition: 0.25s;
+  text-align: center;
+}
+
+.upload-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.upload-card h2 {
+  margin-top: 18px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+}
+
+.upload-card p {
+  color: var(--secondary);
+  margin-top: 10px;
+}
+
+/* Icon */
+
+.icon {
+  width: 82px;
+  height: 82px;
+  margin: auto;
+  border-radius: 50%;
+  background: #f3ece2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+
+/* Buttons */
+
+button {
+  margin-top: 25px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.25s;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #4b433a;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Preview */
+
+.preview-list {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.preview img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Progress */
+
+.progress {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 99px;
+  background: #ece7de;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #7c6d5a;
+  transition: width 0.3s;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  margin-top: 70px;
+}
+
+footer p:first-child {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+footer p {
+  color: var(--secondary);
+}
+
+footer small {
+  display: block;
+  margin-top: 20px;
+  color: #777;
+}
+
+/* Decorative line */
+
+.divider {
+  width: 180px;
+  height: 1px;
+  background: var(--border);
+  margin: 40px auto;
+  position: relative;
+}
+
+.divider::after {
+  content: "♥";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0 12px;
+  color: var(--accent);
+}
+
+/* Animations */
+
+.upload-card {
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 18px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-card {
+    padding: 28px;
+  }
+
+  .preview img {
+    height: 85px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 20px;
+  }
+
+  .upload-card h2 {
+    font-size: 30px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
